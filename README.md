@@ -33,7 +33,12 @@ so you listen there while the terminal is the remote control.
 - **Your library**: songs, artists, albums, genres, liked songs, recently and most played, playlists, search.
 - **Synced lyrics**: the line being sung lights up; scroll freely, and they follow the song again 10 seconds after
   you stop. Fix a song's timing with `[` / `]` or by syncing a line.
-- **Japanese**: furigana above the kanji and a Japanese ⇄ romaji switch, both with grammar-aware readings (MeCab).
+- **Japanese and Korean**: furigana above the kanji and a Japanese ⇄ romaji switch with grammar-aware readings
+  (MeCab), and Korean lyrics with a Korean ⇄ romaja switch (Revised Romanization). Lyrics lookups understand
+  YouTube-style titles, artist aliases in brackets and Latin titles in brackets for Hangul songs.
+- **Delete songs safely** (`X`): the song and its `.lrc` go to a 3-day backup dump (`~/.local/share/lavanda/deleted/`),
+  are removed from the library, playlists, likes and play counts, and are purged after 3 days. Adding a deleted
+  song back (YouTube search, a pasted link or a playlist import) restores it instead of downloading it again.
 - **YouTube**: search and download songs straight into your library, with a preview of the cover. Or paste
   a link to a song, a playlist or an album (YouTube, YouTube Music, or any site yt-dlp supports), and
   download one song or all of them into a new playlist (`A`).
@@ -73,7 +78,7 @@ make install                 # about 2 minutes on an 8-core or larger machine
 | YouTube search and download | `yt-dlp ffmpeg` |
 | Online lyrics | `curl` |
 | Furigana and romaji | `kakasi`, plus `mecab-git mecab-ipadic` from the AUR for accurate readings |
-| Japanese text in the terminal | a terminal font with Japanese characters, e.g. `noto-fonts-cjk` |
+| Japanese and Korean text in the terminal | a terminal font with those characters, e.g. `noto-fonts-cjk` |
 
 The main README lists [every dependency](https://github.com/CodingTort/vr_hv1-music-player#requirements)
 with Debian/Ubuntu and Fedora package names.
@@ -116,7 +121,7 @@ tunnel soon after you leave the SSH app, so Tailscale works better on an iPhone.
 | Key | Action | | Key | Action |
 |---|---|---|---|---|
 | `Space` | play / pause | | `k` | lyrics pane |
-| `n` / `p` | next / previous | | `j` | Japanese ⇄ romaji |
+| `n` / `p` | next / previous | | `j` | Japanese / Korean ⇄ romaji |
 | `←` / `→` | seek (`Shift`: 30 s) | | `g` | furigana on / off |
 | `+` / `-` | volume | | `[` / `]`, `0` | lyrics earlier / later, reset |
 | `s` / `r` | shuffle / repeat this song | | `S` | sync the selected lyric line to now |
@@ -128,6 +133,7 @@ tunnel soon after you leave the SSH app, so Tailscale works better on an iPhone.
 | `l` | like | | `e` | edit tags |
 | `v` | visualiser | | `,` | settings |
 | `F5` | rescan library | | `q` | quit |
+| `X` | delete song (3-day backup dump) | | | |
 
 Mouse and touch: tap to select, double-tap to play, scroll, tap the progress bar to seek, tap a lyric line
 to jump to it.
@@ -150,6 +156,7 @@ to jump to it.
 `vrmusic` shares its library, playlists, likes, lyric timing fixes and settings with the desktop app in
 `~/.config/lavanda/`. Run one of the two at a time. Press `,` for the theme, visualiser style and online
 lyrics; everything else is in `~/.config/lavanda/config.toml` (`phone_port` sets the phone player's port).
+Deleted songs wait in `~/.local/share/lavanda/deleted/` for 3 days before being removed for good.
 
 ## Privacy
 
