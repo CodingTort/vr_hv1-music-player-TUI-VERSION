@@ -176,6 +176,7 @@ Mouse and touch: tap to select, double-tap to play, scroll, tap the progress bar
 | Strange characters instead of Japanese | Use a terminal font that includes Japanese characters. |
 | macOS says “Apple could not verify…” | The programs aren't signed. Choose **Done** (not *Move to Trash*) and run this once; it takes away the mark that the app was downloaded: `xattr -dr com.apple.quarantine "/Applications/vr_hv1's Music Player.app"` |
 | macOS asks whether the terminal may use the microphone | It does that when your headphones are a microphone too. The player never listens: choose **Don't Allow**, and the music plays all the same. |
+| The keyboard's media keys do nothing on Windows or a Mac | There they only reach programs with a window of their own. Use `Space`, `n` and `p`, or the desktop app. On Linux they work. |
 | The album art looks like coloured blocks | Your terminal lacks 24-bit colour; most terminals (and Termius, Blink) have it. |
 | “YouTube is refusing this computer for now” | It does that after very many requests, or with a VPN. It passes by itself, usually within hours; your own songs go on playing. |
 
